@@ -1,0 +1,186 @@
+@import "tailwindcss";
+
+:root {
+  --background: #0a0a0b;
+  --surface: #111114;
+  --surface-hover: #1a1a1e;
+  --border: #222228;
+  --text-primary: #e8e8ec;
+  --text-secondary: #9898a4;
+  --text-muted: #5c5c6a;
+
+  /* Category accent colors — neon-pumped */
+  --accent-green: #00ff6a;
+  --accent-purple: #bf5af2;
+  --accent-blue: #4da6ff;
+  --accent-amber: #ffbe0b;
+  --accent-orange: #ff6b2b;
+  --accent-pink: #ff2d78;
+  --accent-teal: #00e5c3;
+  --accent-cyan: #00d4ff;
+  --accent-red: #ff3b30;
+
+  /* Terminal */
+  --terminal-green: #00ff6a;
+  --terminal-cursor: #00ff6a;
+  --terminal-bg: #0a0d12;
+
+  /* Default accent */
+  --accent: var(--accent-green);
+}
+
+/* ── Light Theme ─────────────────────────────────────────────── */
+[data-theme="light"] {
+  --background: #f5f5f7;
+  --surface: #ffffff;
+  --surface-hover: #f0f0f2;
+  --border: #d8d8dc;
+  --text-primary: #1a1a1e;
+  --text-secondary: #4a4a54;
+  --text-muted: #8a8a96;
+
+  --accent-green: #059669;
+  --accent-purple: #7c3aed;
+  --accent-blue: #2563eb;
+  --accent-amber: #d97706;
+  --accent-orange: #ea580c;
+  --accent-pink: #db2777;
+  --accent-teal: #0d9488;
+  --accent-cyan: #0891b2;
+  --accent-red: #dc2626;
+
+  --terminal-green: #059669;
+  --terminal-cursor: #059669;
+  --terminal-bg: #fafafa;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--text-primary);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+/* ── CRT Scanline overlay ─────────────────────────────────────────── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.06) 2px,
+    rgba(0, 0, 0, 0.06) 4px
+  );
+  mix-blend-mode: multiply;
+}
+
+/* Hide CRT effects in light mode */
+[data-theme="light"] body::before,
+[data-theme="light"] body::after {
+  display: none;
+}
+
+[data-theme="light"] .dag-canvas {
+  background-image:
+    radial-gradient(circle, rgba(0,0,0,0.04) 1px, transparent 1px);
+}
+
+[data-theme="light"] ::selection {
+  background: rgba(5, 150, 105, 0.2);
+}
+
+/* ── CRT phosphor bloom ───────────────────────────────────────────── */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(
+    ellipse 80% 60% at 50% 40%,
+    rgba(0, 255, 106, 0.025) 0%,
+    transparent 70%
+  );
+}
+
+body {
+  background: var(--background);
+  color: var(--text-primary);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  min-height: 100vh;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* ── Scrollbar ────────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--surface);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* ── Selection ────────────────────────────────────────────────────── */
+::selection {
+  background: rgba(0, 255, 106, 0.2);
+  color: var(--text-primary);
+}
+
+/* ── DAG canvas ───────────────────────────────────────────────────── */
+.dag-canvas {
+  background-image:
+    radial-gradient(circle, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 20px 20px;
+  background-position: center;
+  border-radius: 8px;
+  position: relative;
+}
+
+/* ── Flowing particle on edge paths ───────────────────────────────── */
+@keyframes flowParticle {
+  0%   { offset-distance: 0%; opacity: 0; }
+  5%   { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { offset-distance: 100%; opacity: 0; }
+}
+
+@keyframes flowParticleFast {
+  0%   { offset-distance: 0%; opacity: 0; }
+  8%   { opacity: 1; }
+  85%  { opacity: 1; }
+  100% { offset-distance: 100%; opacity: 0; }
+}
+
+/* ── Neon glow keyframes ──────────────────────────────────────────── */
+@keyframes neonPowerOn {
+  0%   { filter: drop-shadow(0 0 2px currentColor); opacity: 0.6; }
+  50%  { filter: drop-shadow(0 0 12px currentColor) drop-shadow(0 0 24px currentColor); opacity: 1; }
+  100% { filter: drop-shadow(0 0 8px currentColor) drop-shadow(0 0 16px currentColor); opacity: 1; }
+}
+
+@keyframes neonBreath {
+  0%, 100% { filter: drop-shadow(0 0 6px currentColor) drop-shadow(0 0 12px currentColor); }
+  50%      { filter: drop-shadow(0 0 10px currentColor) drop-shadow(0 0 20px currentColor); }
+}
+
+@keyframes arcadeFlicker {
+  0%, 100% { opacity: 1; }
+  92%      { opacity: 1; }
+  93%      { opacity: 0.85; }
+  94%      { opacity: 1; }
+}
+
